@@ -15,7 +15,7 @@ runs:
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
-        args=(--repo "${{ github.action_repository }}" --pattern "copilot-linux-amd64" --output copilot-cli)
+        args=(--repo tourlane/copilot-cli --pattern "copilot-linux-amd64" --output copilot-cli)
 
         if [ "${{ inputs.version }}" != "latest" ]; then
           args+=(--dir . "${{ inputs.version }}")
