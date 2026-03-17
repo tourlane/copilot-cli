@@ -23,24 +23,37 @@ Use Copilot to:
 
 ## Installation
 
-To install with homebrew:
-```sh
-$ brew install aws/tap/copilot-cli
+### GitHub Actions
+
+Use the composite action provided by this repo:
+
+```yaml
+- name: Install Copilot
+  uses: tourlane/copilot-cli@mainline
 ```
-To install manually, we're distributing binaries from our GitHub releases:
 
-<details>
-  <summary>Instructions for installing Copilot for your platform</summary>
+### Local (macOS)
 
+Download the latest release binary using the GitHub CLI:
 
-| Platform | Command to install |
-|---------|---------
-| macOS | `curl -Lo copilot https://github.com/aws/copilot-cli/releases/latest/download/copilot-darwin && chmod +x copilot && sudo mv copilot /usr/local/bin/copilot && copilot --help` |
-| Linux x86 (64-bit) | `curl -Lo copilot https://github.com/aws/copilot-cli/releases/latest/download/copilot-linux && chmod +x copilot && sudo mv copilot /usr/local/bin/copilot && copilot --help` |
-| Linux (ARM) | `curl -Lo copilot https://github.com/aws/copilot-cli/releases/latest/download/copilot-linux-arm64 && chmod +x copilot && sudo mv copilot /usr/local/bin/copilot && copilot --help` |
-| Windows | `Invoke-WebRequest -OutFile 'C:\Program Files\copilot.exe' https://github.com/aws/copilot-cli/releases/latest/download/copilot-windows.exe` |
+```sh
+# Apple Silicon
+gh release download --repo tourlane/copilot-cli --pattern "copilot-darwin-arm64" --output copilot
+# Intel
+gh release download --repo tourlane/copilot-cli --pattern "copilot-darwin-amd64" --output copilot
 
-</details>
+chmod +x copilot
+sudo mv copilot /usr/local/bin/copilot
+copilot --help
+```
+
+### Local (Linux)
+
+```sh
+gh release download --repo tourlane/copilot-cli --pattern "copilot-linux-amd64" --output copilot
+chmod +x copilot
+sudo mv copilot /usr/local/bin/copilot
+```
 
 
 ## Getting started
